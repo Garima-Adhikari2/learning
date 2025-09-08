@@ -1,0 +1,98 @@
+/* Body */
+body { margin:0; font-family:'Helvetica Neue', sans-serif; }
+
+.app {
+  display:flex; justify-content:center; align-items:center; height:100vh;
+  background:#ebcfbc; /* Light mode background (beige) */
+  transition:background 0.3s;
+}
+
+.app.dark { background:#20331a; }
+
+/* Wrapper: calculator + history */
+.calculator-wrapper {
+  display:flex; gap:15px;
+}
+
+/* Calculator */
+.calculator {
+  border-radius:30px; padding:15px; width:320px;
+  display:flex; flex-direction:column; align-items:center;
+  background:#ebcfbc; /* Light mode main background */
+  box-shadow:0 10px 30px rgba(0,0,0,0.25);
+  transition:background 0.3s;
+}
+
+.app.dark .calculator { background:#33512a; color:#fff; }
+
+/* Display */
+.display {
+  width:100%; padding:16px; font-size:1.8rem; border-radius:20px;
+  text-align:right; margin-bottom:12px;
+  background:#e4c3af; /* Light mode display (beige) */
+  box-shadow:inset 0 -3px 6px rgba(0,0,0,0.2); transition:background 0.3s;
+}
+.app.dark .display { background:#446c37; }
+
+/* Number/operator buttons */
+.buttons { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%; }
+
+button {
+  border:none; cursor:pointer; border-radius:50%;
+  transition:all 0.1s,background 0.3s,transform 0.1s;
+}
+
+button:active { transform:translateY(2px) scale(0.97); }
+
+/* Normal buttons smaller */
+button.normal-btn {
+  padding:12px; font-size:1rem;
+  background:linear-gradient(145deg,#cba48b,#dcb9a1);
+  box-shadow:0 3px #d4af96;
+}
+.app.dark button.normal-btn { background:linear-gradient(145deg,#446c37,#558745); color:#fff; box-shadow:0 3px #33512a; }
+
+button.zero { grid-column:span 1; border-radius:30px; }
+button.clear { background:linear-gradient(145deg,#d4af96,#e4c3af); color:#000; }
+.app.dark button.clear { background:linear-gradient(145deg,#558745,#66a253); color:#fff; }
+
+button.equals { background:linear-gradient(145deg,#dcb9a1,#cba48b); color:#000; }
+.app.dark button.equals { background:linear-gradient(145deg,#558745,#7cb36b); color:#fff; }
+
+/* Scientific panel */
+.scientific-panel {
+  display:grid; grid-template-columns:repeat(6,1fr); gap:5px; margin-top:10px; width:100%;
+}
+
+button.scientific-btn {
+  padding:8px; font-size:0.85rem;
+  background:linear-gradient(145deg,#d4af96,#e4c3af);
+  color:#000;
+}
+.app.dark button.scientific-btn {
+  background:linear-gradient(145deg,#66a253,#7cb36b); color:#fff;
+}
+
+/* Footer buttons */
+.footer-buttons { display:flex; justify-content:space-between; width:100%; margin-top:10px; }
+.footer-buttons button {
+  padding:5px 10px; border-radius:18px; font-size:0.8rem;
+  background:linear-gradient(145deg,#dcb9a1,#e4c3af); box-shadow:0 2px #cba48b;
+  transition:all 0.2s;
+}
+.footer-buttons button:hover { transform:scale(1.05); box-shadow:0 4px #cba48b; }
+.app.dark .footer-buttons button { background:linear-gradient(145deg,#7cb36b,#94c186); color:#fff; box-shadow:0 2px #558745; }
+.app.dark .footer-buttons button:hover { box-shadow:0 4px #558745; }
+
+/* History panel */
+.history-panel {
+  width:180px; background:rgba(172,140,105,0.8); border-radius:15px; padding:10px;
+  max-height:500px; overflow-y:auto;
+}
+.app.dark .history-panel { background:rgba(172,206,161,0.6); color:#fff; }
+.history-panel h3 { margin:0 0 10px 0; text-align:center; font-size:1rem; }
+.history-list { display:flex; flex-direction:column; gap:6px; }
+.history-item { display:flex; flex-direction:column; font-size:0.85rem; border-bottom:1px solid #ccc; padding-bottom:2px; }
+.app.dark .history-item { border-color:#558745; }
+.history-item .expr { font-weight:500; }
+.history-item .result { font-weight:700; text-align:right; }
